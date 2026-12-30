@@ -1,26 +1,331 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Brand Palette */
+  --bg-canvas: #f4f8e9;
+  --bg-surface: #ffffff;
+  --bg-surface-warm: #fafbf6;
+  --bg-charcoal: #181a16;
+  --bg-charcoal-elevated: #232620;
+
+  --text-primary: #20221d;
+  --text-secondary: #52564d;
+  --text-tertiary: #64685e;
+
+  --accent-lime: #d7ff69;
+  --accent-lime-hover: #cdf755;
+  --accent-soft-green: #e8f7c8;
+  --accent-lavender: #e5d2fa;
+  --accent-cyan: #d6f0f3;
+
+  --border-subtle: #eaece5;
+  --border-strong: #d8dcd0;
+
+  /* Shadows & Radii */
+  --shadow-shell: 0 1px 2px rgba(32, 34, 29, 0.04), 0 18px 48px -20px rgba(32, 34, 29, 0.08);
+  --shadow-card: 0 1px 2px rgba(32, 34, 29, 0.04), 0 10px 30px -16px rgba(32, 34, 29, 0.09);
+  --shadow-product: 0 2px 6px rgba(32, 34, 29, 0.04), 0 28px 64px -24px rgba(32, 34, 29, 0.14);
+  --shadow-float: 0 18px 38px -18px rgba(32, 34, 29, 0.14);
+
+  --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-editorial: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Mapped shadcn/ui Semantic Tokens */
+  --background: #f4f8e9;
+  --foreground: #20221d;
+  --card: #ffffff;
+  --card-foreground: #20221d;
+  --popover: #ffffff;
+  --popover-foreground: #20221d;
+  --primary: #20221d;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f8e9;
+  --secondary-foreground: #20221d;
+  --muted: #f2f4ec;
+  --muted-foreground: #52564d;
+  --accent: #e8f7c8;
+  --accent-foreground: #20221d;
+  --destructive: #c43c2b;
+  --destructive-foreground: #ffffff;
+  --border: #eaece5;
+  --input: #dfe3d7;
+  --ring: #20221d;
+
+  --chart-1: #20221d;
+  --chart-2: #8ec929;
+  --chart-3: #9b74d8;
+  --chart-4: #4fa9b8;
+  --chart-5: #74776d;
+
+  --radius: 1rem;
+
+  --sidebar: #fafbf6;
+  --sidebar-foreground: #20221d;
+  --sidebar-primary: #20221d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f7c8;
+  --sidebar-accent-foreground: #20221d;
+  --sidebar-border: #eaece5;
+  --sidebar-ring: #20221d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-warm: var(--bg-surface-warm);
+  --color-charcoal: var(--bg-charcoal);
+  --color-charcoal-elevated: var(--bg-charcoal-elevated);
+
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-subtle: var(--text-tertiary);
+
+  --color-lime: var(--accent-lime);
+  --color-lime-hover: var(--accent-lime-hover);
+  --color-soft-green: var(--accent-soft-green);
+  --color-lavender: var(--accent-lavender);
+  --color-cyan: var(--accent-cyan);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--text-primary);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Fluid Editorial Typography Scale
+   ========================================================================== */
+
+.type-hero {
+  font-family: var(--font-heading);
+  font-size: clamp(2.125rem, 7.2vw, 5.375rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4.4vw, 3.875rem);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.type-subheading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-project {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3125rem, 2.6vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.024em;
+}
+
+.type-service {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.type-supporting {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-nav {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.type-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Surfaces, Layout Framing & Motion Utilities
+   ========================================================================== */
+
+.shell-surface {
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-shell);
+}
+
+.product-frame-shadow {
+  box-shadow: var(--shadow-product);
+}
+
+.editorial-card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tech-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-tech-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-tech-marquee {
+    animation: none;
+  }
+}
+
+/* Architectural hairline background grid for selected preview canvases */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(32, 34, 29, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 34, 29, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }

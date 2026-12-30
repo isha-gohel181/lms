@@ -1,69 +1,105 @@
-import Image from "next/image";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { TechnologyStripSection } from "@/components/sections/TechnologyStripSection";
+import { PlatformShowcaseSection } from "@/components/sections/PlatformShowcaseSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { IndustriesSection } from "@/components/sections/IndustriesSection";
+import { PortfolioSection } from "@/components/sections/PortfolioSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { InsightsSection } from "@/components/sections/InsightsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import {
+  HorizontalRibbonMarquee,
+  type RibbonMarqueeItem,
+} from "@/components/shared/HorizontalRibbonMarquee";
+import { CurvedWaveMarquee } from "@/components/shared/CurvedWaveMarquee";
 
-export default function Home() {
+const SERVICES_RIBBON_ITEMS: RibbonMarqueeItem[] = [
+  { label: "Custom LMS Development" },
+  { label: "Education Portals", accent: true },
+  { label: "Corporate Training LMS" },
+  { label: "EdTech SaaS Products", accent: true },
+  { label: "Live Classrooms" },
+  { label: "Timed Assessments" },
+  { label: "Learning Analytics", accent: true },
+  { label: "Full IP Ownership" },
+];
+
+const PROCESS_WAVE_PHRASES = [
+  "Discovery & Strategy",
+  "Product Architecture & UI/UX",
+  "Custom LMS Engineering",
+  "Scalable Cloud Integrations",
+  "Built to Scale",
+  "Long-Term Partnership",
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-canvas">
+      {/* Compact Sticky Pill Nav on Scroll */}
+      <SiteHeader mode="floating-sticky" />
+
+      <main>
+        {/* 01 · Hero (with integrated top navigation & LMS product preview) */}
+        <HeroSection />
+
+        {/* 02 · Technology & Trust */}
+        <TechnologyStripSection />
+
+        {/* 03 · Interactive Platform Showcase */}
+        <PlatformShowcaseSection />
+
+        {/* Editorial Transition · Continuous Horizontal Scrolling Ribbon */}
+        <HorizontalRibbonMarquee
+          items={SERVICES_RIBBON_ITEMS}
+          tone="charcoal"
+          duration={34}
+          ariaLabel="Core LMS development practices and capabilities"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* 04 · What We Build (Services) */}
+        <ServicesSection />
+
+        {/* 05 · Industries We Serve */}
+        <IndustriesSection />
+
+        {/* 06 · Featured Projects */}
+        <PortfolioSection />
+
+        {/* 07 · LMS Capabilities */}
+        <CapabilitiesSection />
+
+        {/* 08 · Why Choose Us */}
+        <WhyChooseUsSection />
+
+        {/* Editorial Transition · Curved Wave SVG Path Marquee */}
+        <CurvedWaveMarquee
+          phrases={PROCESS_WAVE_PHRASES}
+          tone="lime"
+          duration={28}
+          ariaLabel="From discovery and architecture to long-term LMS partnership"
+        />
+
+        {/* 09 · Development Process */}
+        <ProcessSection />
+
+        {/* 10 · Client Testimonials (Placeholder Structure) */}
+        <TestimonialsSection />
+
+        {/* 11 · Compact Insights & Resources (Top 3 + /insights Archive) */}
+        <InsightsSection />
+
+        {/* 12 · Common Questions (Plain-English FAQ Accordion) */}
+        <FaqSection />
       </main>
+
+      {/* 13 · Unified Soft-Green Closing CTA (Webinar.gif) + Footer */}
+      <SiteFooter />
     </div>
   );
 }
