@@ -2,18 +2,20 @@
 
 import * as React from "react";
 import { gsap } from "gsap";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import "./AccordionGallery.css";
 
 export interface AccordionGalleryItem {
   id?: string;
   label: string;
+  headlineNode?: React.ReactNode;
   shortLabel?: string;
   indexLabel?: string;
   eyebrow?: string;
-  subtitle?: string;
-  highlights?: string[];
+  storyShiftTag?: string;
+  storyVisual?: React.ReactNode;
+  outcomeLine?: string;
   surfaceColor?: string;
   borderColor?: string;
   accentColor?: string;
@@ -53,7 +55,7 @@ export function AccordionGallery({
   height = 480,
   gap = 12,
   radius = 24,
-  expandRatio = 0.55,
+  expandRatio = 0.56,
   orientation = "horizontal",
   duration = 0.65,
   ease = "power3.out",
@@ -72,7 +74,6 @@ export function AccordionGallery({
   const textRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const tlRef = React.useRef<gsap.core.Timeline | null>(null);
   const firstRunRef = React.useRef(true);
-  const expandedWidthRef = React.useRef(640);
   const applyLayoutRef = React.useRef<(animate: boolean) => void>(() => {});
 
   const count = items.length;
@@ -124,7 +125,6 @@ export function AccordionGallery({
       const dur = animate && !prefersReduced ? duration : 0;
       const tl = gsap.timeline();
 
-      // Batch scrollHeight measurements before GSAP writes when vertical
       const measuredHeights = vertical
         ? panels.map((_, i) => {
             const exp = expandedRefs.current[i];
@@ -170,7 +170,6 @@ export function AccordionGallery({
           );
         }
 
-        // Smooth GPU-composited internal drift mimicking React Bits parallax without photos
         const drift = Math.max(-1.5, Math.min(1.5, active - i));
         if (sheen) {
           tl.to(
@@ -276,8 +275,8 @@ export function AccordionGallery({
       if (!vertical && roundedW > 0) {
         const usable = Math.max(roundedW - gap * (count - 1), 320);
         const r = Math.min(Math.max(expandRatio, 0.25), 0.85);
-        const targetExpandedW = Math.round(usable * r);
-        expandedWidthRef.current = targetExpandedW;
+        // Subtract 6px safety margin for 1.5px borders + subpixel rounding so text never clips on the right edge
+        const targetExpandedW = Math.max(300, Math.floor(usable * r) - 6);
         el.style.setProperty("--ag-expanded-width", `${targetExpandedW}px`);
       }
       applyLayoutRef.current(false);
@@ -335,7 +334,7 @@ export function AccordionGallery({
       className={`accordion-gallery${vertical ? " accordion-gallery--vertical" : ""}${className ? ` ${className}` : ""}`}
       style={rootStyle}
       role="list"
-      aria-label="Interactive organization showcase gallery"
+      aria-label="Interactive transformation story chapters"
     >
       {items.map((item, i) => {
         const isActive = i === active;
@@ -349,7 +348,7 @@ export function AccordionGallery({
             item.textColor || (tone === "dark" ? "#FFFFFF" : "#20221D"),
           "--ag-panel-muted":
             item.mutedTextColor ||
-            (tone === "dark" ? "rgba(255,255,255,0.8)" : "#484D43"),
+            (tone === "dark" ? "rgba(255,255,255,0.78)" : "#484D43"),
         } as React.CSSProperties;
 
         return (
@@ -363,7 +362,7 @@ export function AccordionGallery({
             onMouseEnter={() => handlePointerEnter(i)}
             role="listitem"
           >
-            {/* Full-card accessible trigger (sibling to CTA so zero nested buttons) */}
+            {/* Full-card accessible trigger */}
             <button
               type="button"
               className="ag-panel__hit"
@@ -371,7 +370,7 @@ export function AccordionGallery({
               onFocus={() => setActiveSafe(i)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               aria-expanded={isActive}
-              aria-label={`Explore ${item.shortLabel || item.label}`}
+              aria-label={`Open chapter ${item.indexLabel || i + 1}: ${item.shortLabel || item.label}`}
             />
 
             {/* Top Color Accent Edge */}
@@ -386,7 +385,7 @@ export function AccordionGallery({
               aria-hidden="true"
             />
 
-            {/* Subtle Oversized Editorial Numeral Watermark */}
+            {/* Oversized Serif Watermark Numeral */}
             {item.indexLabel && (
               <span
                 className="ag-panel__watermark"
@@ -399,7 +398,7 @@ export function AccordionGallery({
               </span>
             )}
 
-            {/* Collapsed State Visual Rail */}
+            {/* Collapsed Book-Spine Rail */}
             <div
               className="ag-panel__collapsed"
               ref={(el) => {
@@ -412,18 +411,22 @@ export function AccordionGallery({
                   <span className="ag-panel__icon-badge">{item.icon}</span>
                 )}
                 {item.indexLabel && (
-                  <span className="ag-panel__index-pill">{item.indexLabel}</span>
+                  <span className="ag-panel__index-pill">
+                    CH.{item.indexLabel}
+                  </span>
                 )}
               </div>
+
+              <span className="ag-panel__spine-rule" aria-hidden="true" />
 
               <span className="ag-panel__collapsed-title">
                 {item.shortLabel || item.label}
               </span>
 
-              <span className="ag-panel__collapsed-chevron">View</span>
+              <span className="ag-panel__collapsed-chevron">Open</span>
             </div>
 
-            {/* Expanded Editorial Card Content */}
+            {/* Expanded Conceptual Storytelling Stage */}
             <div
               className="ag-panel__expanded"
               ref={(el) => {
@@ -431,7 +434,8 @@ export function AccordionGallery({
               }}
               aria-hidden={!isActive}
             >
-              <div className="ag-panel__expanded-top">
+              {/* Chapter Header Strip */}
+              <div className="ag-panel__chapter-meta">
                 <span className="ag-panel__eyebrow-pill">
                   {item.icon && (
                     <span className="ag-panel__eyebrow-icon inline-flex items-center">
@@ -439,48 +443,48 @@ export function AccordionGallery({
                     </span>
                   )}
                   <span>
-                    {item.indexLabel ? `${item.indexLabel} · ` : ""}
+                    {item.indexLabel ? `Chapter ${item.indexLabel} · ` : ""}
                     {item.eyebrow || item.shortLabel || item.label}
                   </span>
                 </span>
 
-                <div className="ag-panel__title-row">
-                  <span
-                    className="ag-panel__bar"
-                    ref={(el) => {
-                      barRefs.current[i] = el;
-                    }}
-                  />
-                  <span
-                    className="ag-panel__text"
-                    ref={(el) => {
-                      textRefs.current[i] = el;
-                    }}
-                  >
-                    {item.label}
+                {item.storyShiftTag && (
+                  <span className="ag-panel__shift-tag">
+                    {item.storyShiftTag}
                   </span>
-                </div>
-
-                {item.subtitle && (
-                  <p className="ag-panel__subtitle">{item.subtitle}</p>
-                )}
-
-                {item.highlights && item.highlights.length > 0 && (
-                  <div className="ag-panel__benefits-grid">
-                    {item.highlights.map((benefit) => (
-                      <div key={benefit} className="ag-panel__benefit-tile">
-                        <span className="ag-panel__benefit-check" aria-hidden="true">
-                          <Check className="size-3" strokeWidth={2.6} />
-                        </span>
-                        <span>{benefit}</span>
-                      </div>
-                    ))}
-                  </div>
                 )}
               </div>
 
-              {item.ctaLabel && item.onCtaClick && (
-                <div className="ag-panel__cta-wrap">
+              {/* Expressive 1-Sentence Story Headline */}
+              <div className="ag-panel__title-row">
+                <span
+                  className="ag-panel__bar"
+                  ref={(el) => {
+                    barRefs.current[i] = el;
+                  }}
+                />
+                <span
+                  className="ag-panel__text"
+                  ref={(el) => {
+                    textRefs.current[i] = el;
+                  }}
+                >
+                  {item.headlineNode ?? item.label}
+                </span>
+              </div>
+
+              {/* Centerpiece Animated Conceptual Before -> After Story Diagram */}
+              {item.storyVisual && (
+                <div className="ag-panel__story-stage">{item.storyVisual}</div>
+              )}
+
+              {/* Minimal Human Outcome Whisper + Single CTA */}
+              <div className="ag-panel__story-footer">
+                {item.outcomeLine && (
+                  <p className="ag-panel__outcome-whisper">{item.outcomeLine}</p>
+                )}
+
+                {item.ctaLabel && item.onCtaClick && (
                   <button
                     type="button"
                     tabIndex={isActive ? 0 : -1}
@@ -493,8 +497,8 @@ export function AccordionGallery({
                     <span>{item.ctaLabel}</span>
                     <ArrowRight className="size-4" strokeWidth={2} />
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         );

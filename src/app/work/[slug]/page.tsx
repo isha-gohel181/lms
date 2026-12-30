@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { InnerPageShell } from "@/components/layout/InnerPageShell";
-import { PortfolioMockup } from "@/components/mockups/PortfolioMockups";
+import { PortfolioImagePlaceholder } from "@/components/mockups/PortfolioImagePlaceholder";
 import { OpenInquiryButton } from "@/components/contact/OpenInquiryButton";
 import { EditorialArrowLink } from "@/components/shared/EditorialArrowLink";
 import { FEATURED_PROJECTS, getProjectBySlug } from "@/data/projects";
@@ -97,15 +97,33 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          {/* Showcase Visual Frame */}
+          {/* Showcase Replaceable Screenshot Frame (Matches Homepage Card Color & Layout) */}
           <div
             className={
               project.layout === "desktop-mobile"
-                ? "mt-7 rounded-[20px] bg-charcoal p-3 sm:mt-9 sm:rounded-[28px] sm:p-8"
-                : "mt-7 rounded-[20px] border border-border bg-canvas/80 p-2.5 sm:mt-9 sm:rounded-[28px] sm:p-7"
+                ? "mt-7 rounded-[20px] border border-[#B5E3E9] bg-[#DCF4F7] p-4 sm:mt-9 sm:rounded-[28px] sm:p-8"
+                : project.layout === "split"
+                  ? "mt-7 rounded-[20px] border border-[#D8BFF7] bg-[#EFE3FD] p-4 sm:mt-9 sm:rounded-[28px] sm:p-8"
+                  : "mt-7 rounded-[20px] border border-[#CFE89B] bg-[#E8F7C8] p-4 sm:mt-9 sm:rounded-[28px] sm:p-8"
             }
           >
-            <PortfolioMockup layout={project.layout} />
+            <PortfolioImagePlaceholder
+              layout={project.layout}
+              tone="light"
+              accentHex={
+                project.layout === "desktop-mobile"
+                  ? "#9EE8F0"
+                  : project.layout === "split"
+                    ? "#E5D2FA"
+                    : "#D7FF69"
+              }
+              projectNumber={project.number}
+              placeholderTitle={project.placeholderTitle}
+              placeholderHint={project.placeholderHint}
+              previewImage={project.previewImage}
+              mobilePreviewImage={project.mobilePreviewImage}
+              alt={project.title}
+            />
           </div>
         </section>
 

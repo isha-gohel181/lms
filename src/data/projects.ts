@@ -15,6 +15,10 @@ export interface ProjectItem {
   industry: string;
   category: string;
   layout: ProjectLayoutType;
+  previewImage?: string;
+  mobilePreviewImage?: string;
+  placeholderTitle: string;
+  placeholderHint: string;
   summary: string;
   challenge: string;
   architectureApproach: string;
@@ -34,6 +38,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     industry: "Coaching Institutes",
     category: "Custom LMS Development",
     layout: "full-width",
+    placeholderTitle: "Coaching Platform Screenshot",
+    placeholderHint: "Drop 16:10 web screenshot (1600 × 1000 px)",
     summary:
       "A sample showcase showing how we bring live batch classes, safe recorded lectures, timed mock exams, and fee tracking together into one branded coaching platform.",
     challenge:
@@ -79,6 +85,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     industry: "Schools and Universities",
     category: "Education Portal Development",
     layout: "split",
+    placeholderTitle: "Academic Portal Screenshot",
+    placeholderHint: "Drop 16:10 portal screenshot (1600 × 1000 px)",
     summary:
       "A sample showcase illustrating how schools and colleges combine term schedules, teacher grading, student attendance, and existing course systems inside one calm portal.",
     challenge:
@@ -119,6 +127,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     industry: "Corporate Training",
     category: "Corporate Training LMS · Web & Mobile",
     layout: "desktop-mobile",
+    placeholderTitle: "Corporate LMS Desktop & Mobile",
+    placeholderHint: "Drop web (16:10) + mobile (9:19) screens",
     summary:
       "A sample desktop-and-mobile showcase built for companies — combining automatic new-hire courses, short phone lessons, manager tracking, and one-click compliance reports.",
     challenge:
