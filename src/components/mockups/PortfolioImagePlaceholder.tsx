@@ -78,7 +78,7 @@ export function PortfolioImagePlaceholder({
             </span>
           </div>
 
-          <div className="relative aspect-[16/10] w-full flex-1 p-3 sm:p-4">
+          <div className="relative aspect-[16/10] w-full flex-1 p-2.5 sm:p-4">
             {previewImage ? (
               <div className="relative h-full w-full overflow-hidden rounded-[12px]">
                 <Image
@@ -92,17 +92,17 @@ export function PortfolioImagePlaceholder({
             ) : (
               <div
                 className={cn(
-                  "flex h-full w-full flex-col items-center justify-center gap-3 rounded-[14px] border border-dashed px-4 py-6 text-center",
+                  "flex h-full w-full flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed px-3.5 py-4 text-center sm:gap-3 sm:px-4 sm:py-6",
                   isDark
                     ? "border-white/20 bg-white/[0.03]"
                     : "border-ink/15 bg-surface-warm/70"
                 )}
               >
                 <span
-                  className="flex size-11 items-center justify-center rounded-2xl text-ink"
+                  className="flex size-9 items-center justify-center rounded-xl text-ink sm:size-11 sm:rounded-2xl"
                   style={{ backgroundColor: accentHex }}
                 >
-                  <Monitor className="size-5" strokeWidth={1.85} />
+                  <Monitor className="size-4.5 sm:size-5" strokeWidth={1.85} />
                 </span>
                 <div>
                   <p
@@ -251,7 +251,7 @@ export function PortfolioImagePlaceholder({
         </span>
       </div>
 
-      <div className="relative aspect-[16/10] w-full p-3.5 sm:p-5">
+      <div className="relative aspect-[16/10] w-full p-2.5 sm:p-5">
         {previewImage ? (
           <div className="relative h-full w-full overflow-hidden rounded-[14px]">
             <Image
@@ -265,17 +265,17 @@ export function PortfolioImagePlaceholder({
         ) : (
           <div
             className={cn(
-              "flex h-full w-full flex-col items-center justify-center gap-3.5 rounded-[16px] border border-dashed px-5 py-7 text-center",
+              "flex h-full w-full flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed px-3.5 py-4 text-center sm:gap-3.5 sm:rounded-[16px] sm:px-5 sm:py-7",
               isDark
                 ? "border-white/20 bg-white/[0.03]"
                 : "border-ink/15 bg-surface-warm/75"
             )}
           >
             <span
-              className="flex size-12 items-center justify-center rounded-2xl text-ink shadow-xs"
+              className="flex size-9 items-center justify-center rounded-xl text-ink shadow-xs sm:size-12 sm:rounded-2xl"
               style={{ backgroundColor: accentHex }}
             >
-              <ImagePlus className="size-5" strokeWidth={1.85} />
+              <ImagePlus className="size-4.5 sm:size-5" strokeWidth={1.85} />
             </span>
 
             <div className="max-w-xs">

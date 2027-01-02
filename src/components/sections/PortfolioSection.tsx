@@ -15,6 +15,10 @@ import { FEATURED_PROJECTS, type ProjectItem } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+if (typeof window !== "undefined") {
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
+
 interface CardTheme {
   stickyTopClass: string;
   zIndexClass: string;
@@ -28,7 +32,7 @@ interface CardTheme {
 const CARD_THEMES: CardTheme[] = [
   {
     stickyTopClass:
-      "[@media(min-width:1024px)_and_(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[84px]",
+      "[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[76px] sm:[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[84px] lg:[@media(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[84px]",
     zIndexClass: "z-[1]",
     surfaceClass: "border-[#CFE89B] bg-[#E8F7C8] text-ink",
     tone: "light",
@@ -38,7 +42,7 @@ const CARD_THEMES: CardTheme[] = [
   },
   {
     stickyTopClass:
-      "[@media(min-width:1024px)_and_(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[136px]",
+      "[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[124px] sm:[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[132px] lg:[@media(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[136px]",
     zIndexClass: "z-[2]",
     surfaceClass: "border-[#D8BFF7] bg-[#EFE3FD] text-ink",
     tone: "light",
@@ -48,7 +52,7 @@ const CARD_THEMES: CardTheme[] = [
   },
   {
     stickyTopClass:
-      "[@media(min-width:1024px)_and_(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[188px]",
+      "[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[172px] sm:[@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:top-[180px] lg:[@media(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:top-[188px]",
     zIndexClass: "z-[3]",
     surfaceClass: "border-[#B5E3E9] bg-[#DCF4F7] text-ink",
     tone: "light",
@@ -58,8 +62,8 @@ const CARD_THEMES: CardTheme[] = [
   },
 ];
 
-const DESKTOP_STICKY_SLOT_BASE =
-  "portfolio-stack-slot relative [@media(min-width:1024px)_and_(min-height:700px)_and_(prefers-reduced-motion:no-preference)]:sticky";
+const STICKY_SLOT_BASE =
+  "portfolio-stack-slot relative [@media(min-height:580px)_and_(prefers-reduced-motion:no-preference)]:sticky";
 
 export function PortfolioSection() {
   const sectionRef = React.useRef<HTMLElement | null>(null);
@@ -87,20 +91,32 @@ export function PortfolioSection() {
 
       mm.add(
         {
-          isWide: "(min-width: 1024px)",
-          isTall: "(min-height: 700px)",
+          isDesktop: "(min-width: 1024px)",
+          isTablet: "(min-width: 640px) and (max-width: 1023px)",
+          canStack: "(min-height: 580px)",
           reduceMotion: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
-          const { isWide, isTall, reduceMotion } = context.conditions ?? {};
+          const { isDesktop, isTablet, canStack, reduceMotion } =
+            context.conditions ?? {};
           if (reduceMotion) return;
 
-          if (isWide && isTall) {
+          if (canStack) {
             const [card1, card2] = cards;
             const [scrim1, scrim2] = scrims;
             const [sentinel2, sentinel3] = sentinels;
 
             if (!card1 || !card2 || !sentinel2 || !sentinel3) return;
+
+            const endOffset = isDesktop
+              ? "top 188px"
+              : isTablet
+                ? "top 180px"
+                : "top 172px";
+            const card1Scale = isDesktop ? 0.94 : 0.93;
+            const card1Y = isDesktop ? -8 : -6;
+            const card2Scale = isDesktop ? 0.97 : 0.965;
+            const card2Y = isDesktop ? -4 : -3;
 
             gsap.set([card1, card2], {
               transformOrigin: "50% 0%",
@@ -111,10 +127,10 @@ export function PortfolioSection() {
             const tl1 = gsap.timeline({
               scrollTrigger: {
                 trigger: sentinel2,
-                start: "top 88%",
+                start: "top 92%",
                 endTrigger: sentinel3,
-                end: "top 188px",
-                scrub: 0.45,
+                end: endOffset,
+                scrub: 0.4,
                 invalidateOnRefresh: true,
               },
             });
@@ -122,8 +138,8 @@ export function PortfolioSection() {
             tl1.to(
               card1,
               {
-                scale: 0.94,
-                y: -8,
+                scale: card1Scale,
+                y: card1Y,
                 ease: "none",
                 duration: 1,
               },
@@ -134,7 +150,7 @@ export function PortfolioSection() {
               tl1.to(
                 scrim1,
                 {
-                  opacity: 0.065,
+                  opacity: 0.068,
                   ease: "none",
                   duration: 1,
                 },
@@ -146,10 +162,10 @@ export function PortfolioSection() {
             const tl2 = gsap.timeline({
               scrollTrigger: {
                 trigger: sentinel3,
-                start: "top 88%",
+                start: "top 92%",
                 endTrigger: sentinel3,
-                end: "top 188px",
-                scrub: 0.45,
+                end: endOffset,
+                scrub: 0.4,
                 invalidateOnRefresh: true,
               },
             });
@@ -157,8 +173,8 @@ export function PortfolioSection() {
             tl2.to(
               card2,
               {
-                scale: 0.97,
-                y: -4,
+                scale: card2Scale,
+                y: card2Y,
                 ease: "none",
                 duration: 1,
               },
@@ -169,7 +185,7 @@ export function PortfolioSection() {
               tl2.to(
                 scrim2,
                 {
-                  opacity: 0.05,
+                  opacity: 0.052,
                   ease: "none",
                   duration: 1,
                 },
@@ -177,7 +193,7 @@ export function PortfolioSection() {
               );
             }
           } else {
-            // Mobile, tablet, or short viewports: clean non-sticky scroll lift.
+            // Very short landscape viewports: clean non-sticky scroll lift.
             slots.forEach((slot, idx) => {
               const card = cards[idx];
               if (!card) return;
@@ -250,7 +266,7 @@ export function PortfolioSection() {
         </div>
 
         {/* Distinct-Color Stepped Sticky Scroll Stack */}
-        <div className="portfolio-stack relative flex flex-col lg:pb-24">
+        <div className="portfolio-stack relative flex flex-col pb-14 sm:pb-20 lg:pb-24">
           {FEATURED_PROJECTS.map((project: ProjectItem, idx: number) => {
             const theme = CARD_THEMES[idx] ?? CARD_THEMES[0];
             const isDark = theme.tone === "dark";
@@ -260,7 +276,7 @@ export function PortfolioSection() {
                 {idx > 0 && (
                   <>
                     <div
-                      className="h-6 shrink-0 sm:h-8 lg:h-12"
+                      className="h-10 shrink-0 sm:h-12"
                       aria-hidden="true"
                     />
                     <div
@@ -272,14 +288,14 @@ export function PortfolioSection() {
 
                 <div
                   className={cn(
-                    DESKTOP_STICKY_SLOT_BASE,
+                    STICKY_SLOT_BASE,
                     theme.zIndexClass,
                     theme.stickyTopClass
                   )}
                 >
                   <article
                     className={cn(
-                      "portfolio-stack-card relative overflow-hidden rounded-[24px] border p-5 shadow-[0_-10px_30px_-18px_rgba(32,34,29,0.12),0_22px_50px_-26px_rgba(32,34,29,0.2)] sm:rounded-[34px] sm:p-8 lg:px-11 lg:pt-5 lg:pb-10",
+                      "portfolio-stack-card relative overflow-hidden rounded-[22px] border px-4 pt-3 pb-4 shadow-[0_-10px_30px_-18px_rgba(32,34,29,0.14),0_22px_50px_-26px_rgba(32,34,29,0.22)] sm:rounded-[34px] sm:p-8 lg:px-11 lg:pt-5 lg:pb-10",
                       theme.surfaceClass
                     )}
                   >
@@ -291,17 +307,17 @@ export function PortfolioSection() {
                       />
                     )}
 
-                    {/* Stepped Top Header Strip — Stays Cleanly Visible When Next Card Stacks */}
+                    {/* Stepped Top Header Strip — Single Line on Mobile So Previous Cards Peek Cleanly */}
                     <div
                       className={cn(
-                        "flex min-h-10 flex-wrap items-center justify-between gap-3 border-b pb-4",
+                        "flex min-h-9 flex-nowrap items-center justify-between gap-2 border-b pb-3 sm:min-h-10 sm:gap-3 sm:pb-4",
                         isDark ? "border-white/12" : "border-ink/10"
                       )}
                     >
-                      <div className="flex flex-wrap items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
                         <span
                           className={cn(
-                            "font-heading text-xs font-bold tabular-nums",
+                            "shrink-0 font-heading text-xs font-bold tabular-nums",
                             isDark ? "text-lime" : "text-ink/70"
                           )}
                         >
@@ -309,7 +325,7 @@ export function PortfolioSection() {
                         </span>
                         <span
                           className={cn(
-                            "rounded-full px-3 py-1 font-heading text-xs font-semibold",
+                            "truncate rounded-full px-2.5 py-1 font-heading text-[0.68rem] font-semibold sm:px-3 sm:text-xs",
                             theme.sectorPillClass
                           )}
                         >
@@ -317,7 +333,7 @@ export function PortfolioSection() {
                         </span>
                         <span
                           className={cn(
-                            "hidden text-xs font-medium sm:inline",
+                            "hidden truncate text-xs font-medium md:inline",
                             isDark ? "text-white/60" : "text-ink/65"
                           )}
                         >
@@ -328,20 +344,23 @@ export function PortfolioSection() {
                       <Button
                         variant={isDark ? "lime" : "default"}
                         size="sm"
-                        className="h-9 px-4"
+                        className="h-8 shrink-0 px-3 text-xs sm:h-9 sm:px-4"
                         asChild
                       >
                         <Link href={`/work/${project.slug}`}>
-                          View Case Study
+                          <span>
+                            <span className="hidden sm:inline">View </span>
+                            Case Study
+                          </span>
                           <ArrowUpRight data-icon="inline-end" strokeWidth={1.85} />
                         </Link>
                       </Button>
                     </div>
 
                     {/* Clean 12-Column Split: Calm Plain-English Copy + Replaceable Image Placeholder */}
-                    <div className="mt-6 grid grid-cols-1 items-center gap-7 sm:mt-8 lg:grid-cols-12 lg:gap-10">
+                    <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:mt-8 sm:gap-7 lg:grid-cols-12 lg:gap-10">
                       {/* Left 5 Cols — Concise, Zero-Confusion Overview */}
-                      <div className="flex flex-col gap-5 lg:col-span-5">
+                      <div className="flex flex-col gap-3 sm:gap-5 lg:col-span-5">
                         <h3
                           className={cn(
                             "type-project",
@@ -353,7 +372,7 @@ export function PortfolioSection() {
 
                         <p
                           className={cn(
-                            "type-body max-w-[44ch]",
+                            "text-[0.92rem] leading-relaxed sm:type-body max-w-[44ch]",
                             isDark ? "text-white/78" : "text-ink/78"
                           )}
                         >
@@ -361,22 +380,22 @@ export function PortfolioSection() {
                         </p>
 
                         {/* 3 Clear Highlights (Clean, Uncluttered) */}
-                        <ul className="flex flex-col gap-3 pt-1">
+                        <ul className="flex flex-col gap-2 sm:gap-3 sm:pt-1">
                           {project.features.slice(0, 3).map((feat) => (
                             <li
                               key={feat}
                               className={cn(
-                                "flex items-start gap-3 text-[0.95rem] font-medium",
+                                "flex items-start gap-2.5 text-[0.86rem] leading-snug font-medium sm:gap-3 sm:text-[0.95rem]",
                                 isDark ? "text-white/95" : "text-ink"
                               )}
                             >
                               <span
                                 className={cn(
-                                  "mt-0.5 flex size-5.5 shrink-0 items-center justify-center rounded-full shadow-2xs",
+                                  "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full shadow-2xs sm:size-5.5",
                                   theme.checkBgClass
                                 )}
                               >
-                                <Check className="size-3.5" strokeWidth={2.5} />
+                                <Check className="size-3 sm:size-3.5" strokeWidth={2.5} />
                               </span>
                               <span>{feat}</span>
                             </li>
